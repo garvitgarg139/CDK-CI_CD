@@ -14,6 +14,7 @@ export class DemocicdpipelineStack extends cdk.Stack {
         [
           'npm ci',
           'npm run build',
+          'npm install -g aws-cdk@latest',
           'npx cdk synth'
         ]
       })
