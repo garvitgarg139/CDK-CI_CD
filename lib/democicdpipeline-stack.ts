@@ -1,6 +1,8 @@
 import * as cdk from 'aws-cdk-lib/core';
 import { Construct } from 'constructs';
 import { CodePipeline,CodePipelineSource,ShellStep } from 'aws-cdk-lib/pipelines';
+import { ManualApprovalStep } from 'aws-cdk-lib/pipelines';
+import {PipelineAppStage} from './democicdpipeline-app-stage';
 // import * as sqs from 'aws-cdk-lib/aws-sqs';
 
 export class DemocicdpipelineStack extends cdk.Stack {
@@ -19,5 +21,11 @@ export class DemocicdpipelineStack extends cdk.Stack {
         ]
       })
     })
+
+    const testingstage=pipeline.addStage(new PipelineAppStage (this, 'test',{
+      env: {account: '746486152460' , region:'us-east-1'
+      }
+    }))
+
   }
 }
